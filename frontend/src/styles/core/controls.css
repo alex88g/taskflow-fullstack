@@ -1,0 +1,8 @@
+/* styles/core/controls.css */
+
+.top-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+}

@@ -1,0 +1,33 @@
+/* styles/core/layout.css */
+
+.app {
+  max-width: 1400px;
+  margin: 40px auto 80px auto;
+  padding: 0 18px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* -----------------------------------------------------
+   2-COLUMN LAYOUT
+----------------------------------------------------- */
+/* DESKTOP / NORMAL VIEW */
+.app-main {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  /* ← större form, smalare task-list */
+  gap: 40px;
+  /* mer luft mellan kolumnerna */
+  align-items: start;
+}

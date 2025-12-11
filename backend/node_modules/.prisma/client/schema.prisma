@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // eller "mysql" om du kör MySQL
+}
+
+model Task {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String     @default("")
+  priority    Priority   @default(medium)
+  status      TaskStatus @default(active)
+  dueDate     DateTime?
+  createdAt   DateTime   @default(now())
+  completedAt DateTime?
+}
+
+enum TaskStatus {
+  active
+  completed
+}
+
+enum Priority {
+  low
+  medium
+  high
+}

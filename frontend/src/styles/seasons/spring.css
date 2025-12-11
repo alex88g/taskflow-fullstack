@@ -1,0 +1,234 @@
+/* styles/seasons/spring.css */
+
+:root[data-season="spring"] {
+  --accent: #7affc6;
+  --accent-glow:
+    0 0 22px rgba(122, 255, 198, 0.95), 0 0 44px rgba(122, 255, 198, 0.55),
+    inset 0 0 12px rgba(122, 255, 198, 0.35);
+
+  --bg: linear-gradient(180deg, #e6fff3 0%, #d5ffe7 45%, #caffdd 100%);
+
+  --glass-bg: rgba(255, 255, 255, 0.32);
+  --glass-border: rgba(255, 255, 255, 0.65);
+}
+
+:root[data-season="spring"] .particle {
+  animation: springFloat 12s linear infinite;
+  opacity: 0.85;
+  z-index: 1;
+}
+
+:root[data-season="spring"] .particle:nth-child(3n)::before {
+  content: "🌸";
+  font-size: 16px;
+  filter: drop-shadow(0 0 6px #ffb7e8);
+}
+
+:root[data-season="spring"] .particle:nth-child(4n) {
+  width: 7px;
+  height: 7px;
+  background: #7affc6;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px #7affc6,
+    0 0 22px #7affc6aa;
+}
+
+@keyframes springFloat {
+  0% {
+    transform: translateY(-20px) translateX(-8px) rotate(0deg);
+  }
+  40% {
+    transform: translateY(55vh) translateX(14px) rotate(40deg);
+  }
+  70% {
+    transform: translateY(85vh) translateX(-10px) rotate(70deg);
+  }
+  100% {
+    transform: translateY(120vh) translateX(4px) rotate(90deg);
+  }
+}
+
+body[data-wind="left"] .particle {
+  animation-duration: 8s !important;
+  transform: translateX(-22px) rotate(-8deg);
+}
+
+body[data-wind="right"] .particle {
+  animation-duration: 11s !important;
+  transform: translateX(22px) rotate(8deg);
+}
+
+:root[data-season="spring"][data-theme="light"] .spring-sunrise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 26vh;
+  pointer-events: none;
+  z-index: -1;
+
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 180, 235, 0.55),
+    rgba(180, 255, 230, 0.45),
+    rgba(150, 230, 200, 0.25),
+    transparent 70%
+  );
+
+  filter: blur(40px);
+  animation: springGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes springGlow {
+  0% {
+    opacity: 0.6;
+    transform: translateX(-10px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(15px);
+  }
+  100% {
+    opacity: 0.7;
+    transform: translateX(-5px);
+  }
+}
+
+:root[data-season="spring"][data-theme="light"] .task-item {
+  background-image:
+    radial-gradient(circle at top left, rgba(255, 220, 255, 0.18), transparent 70%),
+    radial-gradient(circle at bottom right, rgba(200, 255, 230, 0.16), transparent 80%);
+}
+
+:root[data-season="spring"][data-theme="dark"] .spring-butterfly {
+  position: fixed;
+  top: 20vh;
+  left: -70px;
+  font-size: 34px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+  animation: springButterfly 14s linear infinite;
+}
+
+:root[data-season="spring"][data-theme="dark"] .spring-butterfly::after {
+  content: "🦋";
+  filter: drop-shadow(0 0 10px #ff9de6);
+}
+
+@keyframes springButterfly {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(105vw) translateY(-20px) scale(1.2) rotate(10deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(130vw);
+    opacity: 0;
+  }
+}
+
+:root[data-season="spring"][data-theme="dark"] .firefly {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+
+  background: radial-gradient(
+    circle,
+    rgba(180, 255, 220, 0.85),
+    rgba(100, 230, 180, 0.3),
+    transparent
+  );
+
+  filter: blur(6px);
+  z-index: -1;
+  animation: fireflyFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes fireflyFloat {
+  0% {
+    transform: translate(20vw, 12vh) scale(0.7);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(35vw, 16vh) scale(1.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(15vw, 20vh) scale(0.8);
+    opacity: 0.6;
+  }
+}
+
+:root[data-season="spring"][data-theme="dark"] .blossom-haze {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background: radial-gradient(
+    circle at 50% 10%,
+    rgba(255, 200, 240, 0.26),
+    rgba(180, 255, 235, 0.15),
+    transparent 70%
+  );
+
+  filter: blur(35px);
+  animation: blossomPulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes blossomPulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+:root[data-season="spring"] .task-item {
+  background-image:
+    radial-gradient(circle at top left, rgba(255, 220, 255, 0.18), transparent 70%),
+    radial-gradient(circle at bottom right, rgba(200, 255, 230, 0.16), transparent 80%),
+    repeating-linear-gradient(
+      60deg,
+      rgba(255, 200, 240, 0.08) 0px,
+      rgba(255, 200, 240, 0.08) 2px,
+      transparent 3px,
+      transparent 6px
+    );
+  background-blend-mode: screen;
+}
+
+:root[data-season="spring"] button:hover {
+  box-shadow:
+    0 0 18px #7affc6,
+    0 0 32px #a0ffd9aa;
+}
+
+:root[data-season="spring"] input:hover,
+:root[data-season="spring"] textarea:hover,
+:root[data-season="spring"] select:hover {
+  box-shadow:
+    0 0 14px #7affc6cc,
+    inset 0 0 6px #7affc6aa;
+}
+
+:root[data-season="spring"] .date-button {
+  color: #7affc6;
+  text-shadow: 0 0 10px #7affc6;
+}

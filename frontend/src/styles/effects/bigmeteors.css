@@ -1,0 +1,51 @@
+/* src/styles/effects/bigmeteors.css */
+
+.big-meteor-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50 !important;
+}
+
+.big-meteor {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background-image: url("../../pictures/png/meteor.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: bigMeteorFall 2.2s ease-out forwards;
+  opacity: 0.8;
+}
+
+@keyframes bigMeteorFall {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-400px, 400px) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.fireball {
+  position: absolute;
+  width: 7px;
+  height: 180px;
+  background: linear-gradient(rgb(255, 140, 0), transparent);
+  box-shadow: 0 0 15px rgba(255, 80, 0, 0.9);
+  transform: rotate(40deg);
+  animation: fireballFall 2.2s ease-out forwards;
+}
+
+@keyframes fireballFall {
+  from {
+    transform: translate(0, 0) rotate(40deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-500px, 450px) rotate(40deg);
+    opacity: 0;
+  }
+}

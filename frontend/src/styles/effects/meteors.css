@@ -1,0 +1,23 @@
+/* styles/effects/meteors.css */
+
+.meteor {
+  position: fixed;
+  width: 3px;
+  height: 80px;
+  background: linear-gradient(white, transparent);
+  transform: rotate(45deg);
+  opacity: 0.8;
+  animation: meteorFall 1.8s ease-out forwards;
+  z-index: 2;
+}
+
+@keyframes meteorFall {
+  from {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-300px, 300px) rotate(45deg);
+    opacity: 0;
+  }
+}

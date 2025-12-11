@@ -1,0 +1,96 @@
+/* styles/effects/satellites.css */
+
+.satellite-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.satellite {
+  position: absolute;
+  left: -80px;
+  width: 70px;
+  height: 40px;
+
+  background-image: url("/src/pictures/png/satellite.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  animation:
+    satelliteMovement 14s linear forwards,
+    satelliteGlow 1.4s ease-in-out infinite,
+    satellitePanelsBlink 0.8s linear infinite;
+
+  opacity: 0.95;
+}
+
+@keyframes satelliteMovement {
+  0% {
+    transform: translate(0, 0) rotate(1deg);
+  }
+
+  10% {
+    transform: translate(20vw, -2vh) rotate(2deg);
+  }
+
+  20% {
+    transform: translate(40vw, 2vh) rotate(0deg);
+  }
+
+  30% {
+    transform: translate(60vw, -3vh) rotate(1deg);
+  }
+
+  40% {
+    transform: translate(80vw, 2vh) rotate(2deg);
+  }
+
+  50% {
+    transform: translate(100vw, -4vh) rotate(0deg);
+  }
+
+  60% {
+    transform: translate(120vw, 1vh) rotate(2deg);
+  }
+
+  70% {
+    transform: translate(140vw, -3vh) rotate(1deg);
+  }
+
+  80% {
+    transform: translate(160vw, 1vh) rotate(2deg);
+  }
+
+  90% {
+    transform: translate(180vw, -2vh) rotate(1deg);
+  }
+
+  100% {
+    transform: translate(200vw, 0) rotate(0deg);
+  }
+}
+
+@keyframes satelliteGlow {
+  0% {
+    filter: drop-shadow(0 0 2px rgba(140, 200, 255, 0.5));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 6px rgba(140, 200, 255, 1));
+  }
+}
+
+@keyframes satellitePanelsBlink {
+  0% {
+    opacity: 0.95;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+
+  100% {
+    opacity: 0.95;
+  }
+}

@@ -1,0 +1,27 @@
+/* styles/core/stats.css */
+
+.stats-row {
+  display: flex;
+  gap: 16px;
+}
+
+.stats-box {
+  flex: 1;
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+}
+
+.stats-box h4 {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.stats-box .value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 6px;
+}

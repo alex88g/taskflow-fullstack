@@ -1,0 +1,31 @@
+/* styles/core/variables.css */
+
+:root {
+  --bg: #eff7ff;
+  --text: #0d1b2a;
+  --glass-bg: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.55);
+
+  --transition: 0.22s ease;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0f13;
+  --text: #e6f2ff;
+
+  --glass-bg: rgba(25, 35, 45, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.15);
+
+  --accent: #00e1ff;
+  --accent-glow:
+    0 0 18px rgba(0, 229, 255, 0.95), 0 0 40px rgba(0, 229, 255, 0.5),
+    inset 0 0 10px rgba(0, 229, 255, 0.25);
+}
+
+:root[data-theme="dark"][data-season] {
+  --bg: #0a0f13 !important;
+  /* samma som dark */
+  --text: #e6f2ff !important;
+  --glass-bg: rgba(25, 35, 45, 0.4) !important;
+  --glass-border: rgba(255, 255, 255, 0.15) !important;
+}

@@ -1,0 +1,61 @@
+/* styles/effects/rocket.css */
+
+.rocket-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.rocket {
+  position: absolute;
+  left: -80px;
+  width: 60px;
+  height: 60px;
+
+  background-image: url("/src/pictures/png/rocket.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  animation:
+    rocketCombined 4.5s linear forwards,
+    rocketGlow 0.8s infinite alternate;
+
+  opacity: 1;
+}
+
+@keyframes rocketCombined {
+  0% {
+    transform: translate(0, 0) rotate(10deg);
+  }
+
+  20% {
+    transform: translate(30vw, -4vh) rotate(9deg);
+  }
+
+  40% {
+    transform: translate(60vw, -7vh) rotate(11deg);
+  }
+
+  60% {
+    transform: translate(90vw, -10vh) rotate(7deg);
+  }
+
+  80% {
+    transform: translate(120vw, -14vh) rotate(9deg);
+  }
+
+  100% {
+    transform: translate(160vw, -18vh) rotate(10deg);
+  }
+}
+
+@keyframes rocketGlow {
+  from {
+    filter: drop-shadow(0 0 4px rgba(255, 160, 60, 0.8));
+  }
+
+  to {
+    filter: drop-shadow(0 0 10px rgba(255, 100, 20, 1));
+  }
+}

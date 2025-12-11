@@ -1,0 +1,68 @@
+/* styles/core/theme.css */
+
+:root[data-theme="dark"] .priority-low {
+  border-color: #00ff80 !important;
+  box-shadow:
+    0 0 12px #00ff80aa,
+    inset 0 0 6px #00ff80aa;
+}
+
+:root[data-theme="dark"] .priority-low .due-date {
+  color: #00ff80 !important;
+}
+
+:root[data-theme="dark"] .priority-medium {
+  border-color: #ffd451 !important;
+  box-shadow:
+    0 0 12px #ffd451aa,
+    inset 0 0 6px #ffd451aa;
+}
+
+:root[data-theme="dark"] .priority-medium .due-date {
+  color: #ffd451 !important;
+}
+
+:root[data-theme="dark"] .priority-high {
+  border-color: #ff5b5b !important;
+  box-shadow:
+    0 0 12px #ff5b5baa,
+    inset 0 0 6px #ff5b5baa;
+}
+
+:root[data-theme="dark"] .priority-high .due-date {
+  color: #ff5b5b !important;
+}
+
+
+:root:not([data-theme="dark"]) .priority-low {
+  border-color: #00c46a !important;
+  box-shadow:
+    0 0 8px #00c46a66,
+    inset 0 0 4px #00c46a44;
+}
+
+:root:not([data-theme="dark"]) .priority-low .due-date {
+  color: #00a85a !important;
+}
+
+:root:not([data-theme="dark"]) .priority-medium {
+  border-color: #e3b63a !important;
+  box-shadow:
+    0 0 8px #e3b63a66,
+    inset 0 0 4px #e3b63a44;
+}
+
+:root:not([data-theme="dark"]) .priority-medium .due-date {
+  color: #c79d2f !important;
+}
+
+:root:not([data-theme="dark"]) .priority-high {
+  border-color: #e14a4a !important;
+  box-shadow:
+    0 0 8px #e14a4a66,
+    inset 0 0 4px #e14a4a44;
+}
+
+:root:not([data-theme="dark"]) .priority-high .due-date {
+  color: #c43b3b !important;
+}

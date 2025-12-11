@@ -1,0 +1,26 @@
+/* /src/styles/effects/zindex-fix.css */
+
+.nebula {
+  z-index: -30 !important;
+}
+.starfield {
+  z-index: -20 !important;
+}
+.parallax-stars {
+  z-index: -15 !important;
+}
+
+.satellite-container {
+  z-index: -4 !important;
+}
+.rocket-container {
+  z-index: -3 !important;
+}
+.moon-wrapper {
+  z-index: -2 !important;
+}
+
+.app {
+  z-index: 10 !important;
+  position: relative;
+}

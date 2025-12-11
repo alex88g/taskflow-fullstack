@@ -1,0 +1,21 @@
+/* styles/core/buttons.css */
+
+button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 15px;
+  color: var(--text);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--accent-glow);
+}
+
+button:active {
+  transform: scale(0.95);
+}

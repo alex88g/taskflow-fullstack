@@ -1,0 +1,72 @@
+/* styles/core/panel.css */
+
+.season-toggle-btn {
+  padding: 10px 16px;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.season-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  padding: 28px;
+  border-radius: 18px;
+  min-width: 260px;
+  z-index: 999;
+  text-align: center;
+  animation: panel-pop 0.22s ease;
+}
+
+@keyframes panel-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.season-panel h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+}
+
+.season-option {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.season-option:hover {
+  box-shadow: var(--accent-glow);
+  transform: translateY(-3px);
+}
+
+.season-option.active {
+  box-shadow: var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.season-icon {
+  font-size: 20px;
+}

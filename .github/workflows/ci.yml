@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:14
+        ports:
+          - "5432:5432"
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: taskflow
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/taskflow?schema=public
+      PORT: 5174
+      VITE_API_URL: http://localhost:5174
+      VITE_COVERAGE: "true"
+      NODE_ENV: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # ----------------------------
+      # FRONTEND
+      # ----------------------------
+      - name: Install frontend deps
+        working-directory: frontend
+        run: npm ci
+
+      # ----------------------------
+      # BACKEND
+      # ----------------------------
+      - name: Install backend deps
+        working-directory: backend
+        run: npm ci
+
+      - name: Prisma migrate + generate
+        working-directory: backend
+        run: |
+          npx prisma migrate deploy
+          npx prisma generate
+
+      - name: Build backend
+        working-directory: backend
+        run: npm run build
+
+      - name: Start backend
+        working-directory: backend
+        run: node dist/server.js &
+      
+      # ----------------------------
+      # FRONTEND PREVIEW
+      # ----------------------------
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+      - name: Start frontend preview
+        working-directory: frontend
+        run: npm run preview -- --host 0.0.0.0 --port 5173 &
+
+      # ----------------------------
+      # WAIT FOR SERVERS
+      # ----------------------------
+      - name: Wait for backend + frontend
+        run: |
+          npx wait-on http://localhost:5174/health --timeout 180000
+          npx wait-on http://localhost:5173 --timeout 180000
+
+      # ----------------------------
+      # CYPRESS TESTING
+      # ----------------------------
+      - name: Run Cypress E2E tests
+        working-directory: frontend
+        run: npm run cypress:run
+
+      - name: Run Cypress Component Tests
+        working-directory: frontend
+        run: npm run cypress:run:ct
+
+      # ----------------------------
+      # COVERAGE
+      # ----------------------------
+      - name: Merge Coverage
+        if: always()
+        working-directory: frontend
+        run: npx nyc merge .nyc_output ../coverage/merged.json
+
+      - name: Generate Coverage Report
+        if: always()
+        working-directory: frontend
+        run: npx nyc report --reporter=lcov --reporter=text-summary
+
+      - name: Upload Coverage (lcov.info)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: frontend/coverage/lcov.info

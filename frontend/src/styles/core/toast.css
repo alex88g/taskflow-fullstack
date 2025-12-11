@@ -1,0 +1,30 @@
+/* styles/core/toast.css */
+
+.toast {
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(14px);
+  color: var(--text);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.toast-success {
+  background: rgba(0, 255, 150, 0.22);
+  border-color: rgba(0, 255, 150, 0.4);
+}
+
+.toast-error {
+  background: rgba(255, 60, 60, 0.22);
+  border-color: rgba(255, 60, 60, 0.4);
+}
+
+.toast-info {
+  background: rgba(0, 180, 255, 0.22);
+  border-color: rgba(0, 180, 255, 0.4);
+}
+
+:root[data-theme="dark"] .toast {
+  color: #fff;
+}

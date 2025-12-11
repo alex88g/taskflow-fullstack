@@ -1,0 +1,261 @@
+/* styles/seasons/summer.css */
+
+:root[data-season="summer"] {
+  --accent: #ffb400;
+  --accent-glow:
+    0 0 20px rgba(255, 180, 0, 0.9), 0 0 50px rgba(255, 140, 0, 0.6),
+    inset 0 0 14px rgba(255, 180, 0, 0.35);
+
+  --bg: linear-gradient(180deg, #ffeab3 0%, #ffd27b 40%, #ff9c33 100%);
+  --glass-bg: rgba(255, 200, 120, 0.2);
+  --glass-border: rgba(255, 160, 60, 0.45);
+}
+
+:root[data-season="summer"] .particle {
+  animation: summerUltra 13s linear infinite;
+  opacity: 1;
+  z-index: 1;
+}
+
+:root[data-season="summer"] .particle.sun::before {
+  content: "☀️";
+  font-size: 26px;
+  filter: drop-shadow(0 0 16px #ffcf40);
+}
+
+:root[data-season="summer"] .particle.gold {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd86b;
+  box-shadow:
+    0 0 10px #ffd86b,
+    0 0 18px #ffc740;
+}
+
+:root[data-season="summer"] .particle.palm::before {
+  content: "🌴";
+  font-size: 28px;
+  filter: drop-shadow(0 0 10px #00803a);
+}
+
+@keyframes summerUltra {
+  0% {
+    transform: translateY(-30px) rotate(0deg) scale(0.9);
+  }
+
+  30% {
+    transform: translateY(35vh) rotate(30deg) scale(1);
+  }
+
+  70% {
+    transform: translateY(75vh) rotate(80deg) scale(1.1);
+  }
+
+  100% {
+    transform: translateY(115vh) rotate(120deg) scale(1.05);
+  }
+}
+
+.heatwave {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 200, 120, 0.23), transparent 60%),
+    radial-gradient(circle at 70% 80%, rgba(255, 150, 70, 0.16), transparent 65%);
+  mix-blend-mode: soft-light;
+  animation: heatPulse 8s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes heatPulse {
+
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+:root[data-season="summer"][data-theme="light"] {
+  --bg: linear-gradient(180deg, #fff8d8 0%, #ffeec4 30%, #ffe3ad 60%, #ffdbaa 100%);
+
+  --accent: #ffae42;
+  --accent-glow: 0 0 10px rgba(255, 174, 66, 0.35), 0 0 22px rgba(255, 174, 66, 0.25);
+
+  --glass-bg: rgba(255, 245, 220, 0.35);
+  --glass-border: rgba(255, 200, 120, 0.45);
+
+  --text: #2b2b2b;
+}
+
+:root[data-season="summer"][data-theme="light"] .heatwave {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 220, 150, 0.12), transparent 70%),
+    radial-gradient(circle at 70% 80%, rgba(255, 160, 90, 0.08), transparent 80%);
+  opacity: 0.25 !important;
+}
+
+:root[data-season="summer"][data-theme="light"] .sun-glow {
+  background: radial-gradient(circle at 50% 0%,
+      rgba(255, 230, 140, 0.45),
+      rgba(255, 180, 90, 0.28),
+      transparent 70%);
+  filter: blur(25px);
+  opacity: 0.55 !important;
+}
+
+:root[data-season="summer"][data-theme="light"] .task-item {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 200, 150, 0.55) !important;
+  backdrop-filter: blur(14px);
+  color: #2b2b2b !important;
+}
+
+:root[data-season="summer"][data-theme="light"] input,
+:root[data-season="summer"][data-theme="light"] textarea,
+:root[data-season="summer"][data-theme="light"] select {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(255, 200, 150, 0.45) !important;
+  color: #2b2b2b !important;
+}
+
+:root[data-season="summer"][data-theme="light"] button {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(255, 180, 110, 0.5) !important;
+  color: #2b2b2b !important;
+}
+
+:root[data-season="summer"][data-theme="light"] button:hover {
+  box-shadow:
+    0 0 10px rgba(255, 174, 66, 0.5),
+    0 0 18px rgba(255, 160, 60, 0.35);
+}
+
+:root[data-season="summer"][data-theme="light"] .particle.sun::before {
+  filter: drop-shadow(0 0 4px rgba(255, 200, 120, 0.6));
+  opacity: 0.55 !important;
+}
+
+:root[data-season="summer"][data-theme="light"] .particle.gold {
+  background: #ffec91;
+  box-shadow:
+    0 0 6px #ffec91aa,
+    0 0 10px #ffe37877;
+  opacity: 0.5 !important;
+}
+
+:root[data-season="summer"][data-theme="light"] .particle.palm::before {
+  filter: drop-shadow(0 0 6px rgba(0, 120, 50, 0.45));
+  opacity: 0.45 !important;
+}
+
+:root[data-season="summer"][data-theme="dark"] .butterfly {
+  position: fixed;
+  top: 30vh;
+  left: -80px;
+  font-size: 40px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  animation: butterflyFly 14s linear infinite;
+}
+
+:root[data-season="summer"][data-theme="dark"] .butterfly::after {
+  content: "🦋";
+}
+
+@keyframes butterflyFly {
+  0% {
+    transform: translateX(-100px) translateY(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateX(110vw) translateY(-40px) scale(1.2);
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(130vw);
+    opacity: 0;
+  }
+}
+
+:root[data-season="summer"][data-theme="dark"] .flare {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 32vh;
+  width: 100%;
+  pointer-events: none;
+  z-index: -1;
+
+  background: radial-gradient(circle at 50% 0%,
+      rgba(150, 80, 255, 0.45),
+      rgba(80, 40, 160, 0.35),
+      rgba(40, 20, 80, 0.25),
+      transparent 70%);
+
+  filter: blur(40px) brightness(1);
+  animation: flareWave 18s ease-in-out infinite alternate;
+}
+
+@keyframes flareWave {
+  0% {
+    transform: translateX(-35px);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateX(50px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-20px);
+    opacity: 0.7;
+  }
+}
+
+:root[data-season="summer"] button:hover {
+  box-shadow:
+    0 0 16px #ffb400,
+    0 0 26px #ff9e00aa;
+}
+
+:root[data-season="summer"] input:hover,
+:root[data-season="summer"] textarea:hover,
+:root[data-season="summer"] select:hover {
+  box-shadow:
+    0 0 14px #ffb400aa,
+    inset 0 0 8px #ff9e00aa;
+}
+
+:root[data-season="summer"] .date-button {
+  color: #ffa600;
+  text-shadow: 0 0 8px #ffa600;
+}
+
+:root[data-season="summer"] .task-item {
+  background-image:
+    radial-gradient(circle at top left, rgba(255, 200, 120, 0.15), transparent 70%),
+    radial-gradient(circle at bottom right, rgba(255, 150, 70, 0.15), transparent 80%),
+    repeating-linear-gradient(45deg,
+      rgba(255, 180, 100, 0.06) 0px,
+      rgba(255, 180, 100, 0.06) 2px,
+      transparent 3px,
+      transparent 7px);
+  background-blend-mode: screen;
+}
